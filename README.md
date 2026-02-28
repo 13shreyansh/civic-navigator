@@ -2,7 +2,8 @@
 
 # Civic Navigator
 
-### AI-powered consumer complaint filing agent for Singapore that submits **real** complaints to the official CASE portal.
+### An AI agent that files consumer complaints on government portals — so you don't have to.
+Currently live with Singapore's CASE portal. Every complaint filed is real.
 
 [The Problem](#the-problem) • [The Solution](#the-solution) • [How It Works](#how-it-works) • [Architecture](#architecture) • [Tech Stack](#tech-stack) • [Getting Started](#getting-started) • [Features](#key-features) • [CASE Coverage](#case-form-coverage) • [Limitations](#limitations)
 
@@ -37,6 +38,8 @@ A commonly cited behavior pattern is that roughly **96% of dissatisfied consumer
 
 > This is not a simulation. It files complaints on the live CASE complaint system.
 
+The intake logic and portal-specific logic are separated by design. Extending Civic Navigator to other government complaint portals means adding a new adapter — not rebuilding the system.
+
 ## How It Works
 ```text
 +------------------+      +------------------+      +-----------------------+      +-------------------+      +-------------------------+
@@ -54,8 +57,8 @@ A commonly cited behavior pattern is that roughly **96% of dissatisfied consumer
                                            ^
                                            |
 +----------------------+       +-----------+-----------+       +-------------------------+
-| Frontend (HTML/CSS/JS)| <--> | Flask API Layer*      | <-->  | TinyFish Browser Agent |
-| Chat + SSE + Quiz     |      | (Implemented: FastAPI)|       | (Web Automation)       |
+| Frontend (HTML/CSS/JS)| <--> | FastAPI Backend       | <-->  | TinyFish Browser Agent |
+| Chat + SSE + Quiz     |      |                       |       | (Web Automation)       |
 +----------+-----------+       +-----------+-----------+       +------------+------------+
            ^                               |                                |
            |                               |                                v
@@ -64,8 +67,6 @@ A commonly cited behavior pattern is that roughly **96% of dissatisfied consumer
                                                                      | crdcomplaints...     |
                                                                      +---------------------+
 ```
-
-\* Product narrative may refer to a Flask-style API layer; current implementation in this repository is **FastAPI (Python 3.11)**.
 
 ## Tech Stack
 | Component | Technology | Purpose |
@@ -87,7 +88,7 @@ A commonly cited behavior pattern is that roughly **96% of dissatisfied consumer
 
 ### Installation
 ```bash
-git clone https://github.com/<your-username>/civic-navigator.git
+git clone https://github.com/13shreyansh/civic-navigator.git
 cd civic-navigator
 
 python -m venv .venv
@@ -101,7 +102,6 @@ Update `.env`:
 ```env
 OPENAI_API_KEY=your_openai_api_key_here
 TINYFISH_API_KEY=your_tinyfish_api_key_here
-FLASK_SECRET_KEY=your_flask_secret_key_here
 ```
 
 ### Run
@@ -162,25 +162,8 @@ civic-navigator/
 - Browser automation behavior depends on portal UI stability.
 
 ## Built For
-**OpenAI Hackathon Singapore 2025**
-
-This project demonstrates AI-assisted real-world civic workflow automation where conversational AI + browser agents reduce friction in formal consumer complaint filing.
-
-<details>
-<summary><strong>README Inspiration Benchmark (10 Hackathon Repos/Pages Reviewed)</strong></summary>
-
-- https://github.com/pgasawa/origin
-- https://github.com/ayushnoori/amanuensis
-- https://github.com/treehacks
-- https://github.com/topics/colpali
-- https://github.com/54yyyu
-- https://github.com/victoria-lo/Gameo
-- https://github.com/amahjoor/Hackathons
-- https://devpost.com/
-- https://hackmit.org/
-- https://www.treehacks.com/
-
-</details>
+Built at the OpenAI Hackathon Singapore 2025.
+Government complaint systems are broken everywhere, not just in Singapore. The approach behind Civic Navigator — AI agents that navigate bureaucracy on behalf of citizens — is not limited to one portal or one country. We believe this is how consumer protection should work.
 
 ## License
 Distributed under the MIT License. See [`LICENSE`](LICENSE).
